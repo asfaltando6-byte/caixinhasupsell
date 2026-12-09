@@ -15,12 +15,12 @@ function check(source,sdkAvailable=true){
  context.window=context;if(sdkAvailable)context.initWiapyUpsell=value=>config=value;
  vm.runInNewContext(source,context);callback();return{config,children};
 }
-const pending=check(code);assert(!pending.config);assert(pending.children[0].disabled);
+const pending=check(code.replace('/checkout/6b18bf19fb6a0fc44c6af876','/checkout/undefined'));assert(!pending.config);assert(pending.children[0].disabled);
 assert.equal(pending.children[1].href,'https://wiapy.com/login?wiapy_sell=TEST');
-const active=check(code.replace('/checkout/undefined','/checkout/test-offer'));
-assert.equal(active.config.linkUrl,'https://pay.wiapy.com/checkout/test-offer');
+const active=check(code);
+assert.equal(active.config.linkUrl,'https://pay.wiapy.com/checkout/6b18bf19fb6a0fc44c6af876');
 assert.equal(active.config.refusalLinkUrl,'https://wiapy.com/login');
 assert.equal(active.config.styles.backgroundColor,'#285c46');
-const unavailable=check(code.replace('/checkout/undefined','/checkout/test-offer'),false);
+const unavailable=check(code,false);
 assert(unavailable.children[0].disabled);
 console.log('Wiapy: deferred dependency, original destinations, guarded incomplete checkout, personalized styles and SDK failure fallback verified.');

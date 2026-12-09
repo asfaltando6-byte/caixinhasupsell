@@ -1,1 +1,1 @@
-{"name":"kit-presentes-de-fe","version":"1.0.0","private":true,"scripts":{"test":"node check-site.cjs","preview":"node preview.cjs"}}
+{"name":"kit-presentes-de-fe","version":"1.0.0","private":true,"scripts":{"test":"node check-site.cjs && node check-wiapy.cjs","preview":"node preview.cjs"}}

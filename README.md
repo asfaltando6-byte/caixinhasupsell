@@ -6,18 +6,23 @@ Página independente de upsell para complementar Bordados em Papel, com oferta d
 
 Importe este repositório. Framework: Other. Diretório raiz: raiz do projeto. Sem comando de build. Sem dependências para produção.
 
-## Checkout pendente
+## Integração Wiapy
 
-O botão de aceite permanece desativado por solicitação do proprietário. Ao receber o link, substitua o botão `.accept` por um link `<a class="accept" href="URL_DO_CHECKOUT">SIM, QUERO ADICIONAR COM DESCONTO →</a>`. Não use o checkout do produto principal.
+O SDK oficial está no head com defer; o inicializador roda no DOMContentLoaded, depois do SDK. O bloco de aceite e recusa usa o contêiner wiapy_upsell.
 
-O link de recusa leva ao Drive do produto principal. Confirme o destino antes de ativar o fluxo de pós-compra.
+Destinos fornecidos pelo proprietário, preservados:
+
+- Aceite: https://pay.wiapy.com/checkout/undefined
+- Recusa: https://wiapy.com/login
+
+O identificador da oferta veio como undefined. Por isso, o aceite fica desativado até substituir somente config.linkUrl pelo endereço correto gerado pela Wiapy. Não inventar um identificador e não reutilizar o checkout do produto principal.
+
+Com um link válido, o SDK assume o botão e seu fluxo de upsell, incluindo o parâmetro wiapy_sell. Se o SDK não carregar, o aceite permanece desativado e a opção de recusa continua disponível.
 
 ## Verificar e visualizar
 
-Execute `npm test` para conferir os arquivos e `npm run preview` para abrir em http://127.0.0.1:4174.
+Execute npm test para conferir os arquivos, as dependências e os cenários do widget. Execute npm run preview para visualizar em http://127.0.0.1:4174.
 
-## Conteúdo completo do site
+## Conteúdo completo
 
-HTML e CSS, imagens WebP responsivas, fonte local com licença e configuração da Vercel. Os PDFs pagos do kit não são publicados neste repositório.
-
-Sem scripts externos de rastreamento nesta página. Não dispara eventos de compra.
+HTML e CSS, imagens WebP responsivas, fonte local com licença e configuração da Vercel. Os PDFs pagos não são publicados neste repositório.
